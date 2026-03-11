@@ -1,0 +1,17 @@
+{
+  "name": "abdul-and-brothers-pos",
+  "version": "1.0.0",
+  "description": "POS System for Abdul And Brothers Phone Accessories Shop",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["pos", "inventory", "shop-management"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+

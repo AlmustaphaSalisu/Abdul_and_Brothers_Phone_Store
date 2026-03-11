@@ -1,0 +1,300 @@
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white p-4 smooth-shadow">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button data-nav="/dashboard" class="text-white hover:text-white/80">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold">Settings</h1>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="bg-white smooth-shadow sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex overflow-x-auto space-x-1 py-2">
+                <a data-nav="/dashboard" class="px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap">
+                    <i class="fas fa-home mr-2"></i>Dashboard
+                </a>
+                <a data-nav="/pos" class="px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap">
+                    <i class="fas fa-cash-register mr-2"></i>POS
+                </a>
+                <a data-nav="/products" class="px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap">
+                    <i class="fas fa-box mr-2"></i>Products
+                </a>
+                <a data-nav="/invoices" class="px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap">
+                    <i class="fas fa-file-invoice mr-2"></i>Invoices
+                </a>
+                <a data-nav="/customers" class="px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap">
+                    <i class="fas fa-users mr-2"></i>Customers
+                </a>
+                <a data-nav="/reports" class="px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap">
+                    <i class="fas fa-chart-bar mr-2"></i>Reports
+                </a>
+                <a data-nav="/settings" class="px-4 py-2 rounded-lg bg-purple-100 text-purple-700 font-medium whitespace-nowrap">
+                    <i class="fas fa-cog mr-2"></i>Settings
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Column - Main Settings -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Shop Information -->
+                    <div class="bg-white rounded-2xl p-6 md:p-8 smooth-shadow-lg observe-fade border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mr-4">
+                                <i class="fas fa-store text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800">Shop Information</h2>
+                                <p class="text-sm text-gray-500" id="shopSettingsDescription">Manage your shop details</p>
+                            </div>
+                        </div>
+                        
+                        <form id="shopSettingsForm" class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fas fa-building mr-2 text-purple-600"></i>Shop Name *
+                                    </label>
+                                    <input type="text" id="shopName" required
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all">
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fas fa-image mr-2 text-purple-600"></i>Logo URL
+                                    </label>
+                                    <input type="url" id="logoUrl" placeholder="https://example.com/logo.png"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all">
+                                    <div id="logoPreview" class="mt-3"></div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fas fa-map-marker-alt mr-2 text-purple-600"></i>Address
+                                    </label>
+                                    <textarea id="address" rows="3"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all resize-none"></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fas fa-phone mr-2 text-purple-600"></i>Phone Number
+                                    </label>
+                                    <input type="tel" id="phone"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fas fa-dollar-sign mr-2 text-purple-600"></i>Currency
+                                    </label>
+                                    <input type="text" id="currency" maxlength="3" placeholder="₦"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all">
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fas fa-receipt mr-2 text-purple-600"></i>Receipt Footer Message
+                                    </label>
+                                    <textarea id="receiptFooter" rows="3" placeholder="Thank you for your business!"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all resize-none"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div id="shopSettingsButton">
+                                <button type="submit" 
+                                    class="w-full md:w-auto px-8 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-xl font-semibold hover:from-purple-700 hover:to-purple-800 transform hover:scale-[1.02] transition-all smooth-shadow-lg">
+                                    <i class="fas fa-save mr-2"></i>Save Shop Settings
+                                </button>
+                            </div>
+                            <div id="shopSettingsReadOnly" class="p-4 bg-yellow-50 border border-yellow-200 rounded-xl" style="display: none;">
+                                <p class="text-sm text-yellow-800">
+                                    <i class="fas fa-lock mr-2"></i>Only owner can modify shop settings
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Change Password (Owner Only) -->
+                    <div id="passwordChangeSection" class="bg-white rounded-2xl p-6 md:p-8 smooth-shadow-lg observe-fade border border-gray-100" style="display: none;">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mr-4">
+                                <i class="fas fa-key text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800">Change Password</h2>
+                                <p class="text-sm text-gray-500">Update your account password</p>
+                            </div>
+                        </div>
+                        
+                        <form id="passwordChangeForm" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fas fa-lock mr-2 text-blue-600"></i>Current Password *
+                                </label>
+                                <input type="password" id="currentPassword" required
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fas fa-lock mr-2 text-blue-600"></i>New Password *
+                                </label>
+                                <input type="password" id="newPassword" required minlength="6"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+                                <p class="text-xs text-gray-500 mt-1">Password must be at least 6 characters</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fas fa-lock mr-2 text-blue-600"></i>Confirm New Password *
+                                </label>
+                                <input type="password" id="confirmPassword" required minlength="6"
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+                            </div>
+                            
+                            <button type="submit" 
+                                class="w-full md:w-auto px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-blue-800 transform hover:scale-[1.02] transition-all smooth-shadow-lg">
+                                <i class="fas fa-key mr-2"></i>Change Password
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- User Management (Owner Only) -->
+                    <div id="userManagementSection" class="bg-white rounded-2xl p-6 md:p-8 smooth-shadow-lg observe-fade border border-gray-100" style="display: none;">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mr-4">
+                                    <i class="fas fa-users text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-bold text-gray-800">User Management</h2>
+                                    <p class="text-sm text-gray-500">Manage staff accounts</p>
+                                </div>
+                            </div>
+                            <button onclick="SettingsPage.showAddUserModal()" 
+                                class="px-5 py-2.5 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold hover:from-green-700 hover:to-green-800 transform hover:scale-105 transition-all smooth-shadow">
+                                <i class="fas fa-user-plus mr-2"></i>Add Staff
+                            </button>
+                        </div>
+                        <div id="usersList" class="space-y-3">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Backup & Restore (Owner Only) -->
+                    <div id="backupSection" class="bg-white rounded-2xl p-6 md:p-8 smooth-shadow-lg observe-fade border border-gray-100" style="display: none;">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mr-4">
+                                <i class="fas fa-database text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800">Backup & Restore</h2>
+                                <p class="text-sm text-gray-500">Export or import your data</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <button onclick="SettingsPage.exportData()" 
+                                class="w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-blue-800 transform hover:scale-[1.02] transition-all smooth-shadow-lg flex items-center justify-center">
+                                <i class="fas fa-download mr-2 text-lg"></i>Export Data
+                            </button>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fas fa-upload mr-2 text-orange-600"></i>Import Data
+                                </label>
+                                <input type="file" id="importFile" accept=".json" 
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all">
+                                <button onclick="SettingsPage.importData()" 
+                                    class="mt-3 w-full px-6 py-4 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold hover:from-green-700 hover:to-green-800 transform hover:scale-[1.02] transition-all smooth-shadow-lg">
+                                    <i class="fas fa-upload mr-2"></i>Import Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Activity Logs -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl p-6 smooth-shadow-lg observe-fade border border-gray-100 sticky top-20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center mr-3">
+                                <i class="fas fa-history text-white"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-bold text-gray-800">Activity Logs</h2>
+                                <p class="text-xs text-gray-500">Recent activities</p>
+                            </div>
+                        </div>
+                        <div id="activityLogs" class="space-y-3 max-h-[600px] overflow-y-auto">
+                            <!-- Logs will be loaded here -->
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Add User Modal -->
+    <div id="userModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full slide-up smooth-shadow-lg">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-gradient-to-r from-green-50 to-green-100 rounded-t-2xl">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mr-3">
+                        <i class="fas fa-user-plus text-white"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800">Add Staff Member</h2>
+                </div>
+                <button onclick="SettingsPage.closeUserModal()" class="text-gray-500 hover:text-gray-700 hover:bg-white/50 rounded-lg p-2 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="userForm" class="p-6 space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-user mr-2 text-green-600"></i>Full Name *
+                    </label>
+                    <input type="text" id="userName" required placeholder="Enter staff name"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-at mr-2 text-green-600"></i>Username *
+                    </label>
+                    <input type="text" id="userUsername" required placeholder="Enter username"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-lock mr-2 text-green-600"></i>Password *
+                    </label>
+                    <input type="password" id="userPassword" required minlength="6" placeholder="Enter password (min 6 characters)"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all">
+                </div>
+                
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="SettingsPage.closeUserModal()" 
+                        class="px-6 py-3 border-2 border-gray-300 rounded-xl hover:bg-gray-50 font-semibold transition">Cancel</button>
+                    <button type="submit" 
+                        class="px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold hover:from-green-700 hover:to-green-800 transform hover:scale-105 transition-all smooth-shadow">
+                        <i class="fas fa-check mr-2"></i>Add Staff
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

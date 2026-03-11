@@ -1,0 +1,150 @@
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white smooth-shadow sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 md:py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3 md:space-x-4 flex-1 min-w-0">
+                    <button data-nav="/dashboard" class="text-white hover:text-white/80 p-2 -ml-2">
+                        <i class="fas fa-arrow-left text-lg md:text-xl"></i>
+                    </button>
+                    <h1 class="text-lg md:text-xl font-bold truncate">Point of Sale</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="bg-white smooth-shadow sticky top-[73px] md:top-[81px] z-40 border-b border-gray-100">
+        <div class="w-full px-2 md:px-4">
+            <div class="max-w-7xl mx-auto">
+            <div class="flex overflow-x-auto space-x-1 py-2 scrollbar-hide">
+                <a data-nav="/dashboard" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                    <i class="fas fa-home mr-1 md:mr-2"></i><span class="hidden sm:inline">Dashboard</span>
+                </a>
+                <a data-nav="/pos" class="px-3 md:px-4 py-2 rounded-lg bg-purple-100 text-purple-700 font-medium whitespace-nowrap text-sm md:text-base transition">
+                    <i class="fas fa-cash-register mr-1 md:mr-2"></i><span class="hidden sm:inline">POS</span>
+                </a>
+                <a data-nav="/products" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                    <i class="fas fa-box mr-1 md:mr-2"></i><span class="hidden sm:inline">Products</span>
+                </a>
+                <a data-nav="/invoices" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                    <i class="fas fa-file-invoice mr-1 md:mr-2"></i><span class="hidden sm:inline">Invoices</span>
+                </a>
+                <a data-nav="/customers" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                    <i class="fas fa-users mr-1 md:mr-2"></i><span class="hidden sm:inline">Customers</span>
+                </a>
+                <a data-nav="/reports" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                    <i class="fas fa-chart-bar mr-1 md:mr-2"></i><span class="hidden sm:inline">Reports</span>
+                </a>
+                <a data-nav="/settings" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                    <i class="fas fa-cog mr-1 md:mr-2"></i><span class="hidden sm:inline">Settings</span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="w-full px-3 md:px-4 py-4 md:py-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+            <!-- Products Section -->
+            <div class="lg:col-span-2">
+                <!-- Search -->
+                <div class="bg-white rounded-xl p-4 md:p-6 mb-4 md:mb-6 smooth-shadow-lg border border-gray-100">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="posSearch" placeholder="Search products..." 
+                            class="w-full pl-10 pr-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all">
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div id="posProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Cart Section -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl p-6 smooth-shadow sticky top-20">
+                    <h2 class="text-xl font-bold mb-4">Cart</h2>
+                    
+                    <!-- Cart Items -->
+                    <div id="cartItems" class="space-y-3 mb-4 max-h-96 overflow-y-auto">
+                        <p class="text-gray-500 text-center py-8">Cart is empty</p>
+                    </div>
+                    
+                    <!-- Customer Selection -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Customer (Optional)</label>
+                        <select id="customerSelect" class="w-full px-4 py-2 border rounded-lg">
+                            <option value="">Walk-in Customer</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Discount -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Discount</label>
+                        <div class="flex space-x-2">
+                            <input type="number" id="discount" step="0.01" min="0" value="0" 
+                                class="flex-1 px-4 py-2 border rounded-lg">
+                            <select id="discountType" class="px-4 py-2 border rounded-lg">
+                                <option value="amount">₦</option>
+                                <option value="percent">%</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Totals -->
+                    <div class="border-t pt-4 space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₦0.00</span>
+                        </div>
+                        <div class="flex justify-between text-red-600">
+                            <span>Discount:</span>
+                            <span id="discountAmount">-₦0.00</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold border-t pt-2">
+                            <span>Total:</span>
+                            <span id="total">₦0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Payment Method</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="POSPage.selectPaymentMethod('cash')" 
+                                class="payment-method px-4 py-2 border rounded-lg hover:bg-purple-50" data-method="cash">
+                                <i class="fas fa-money-bill-wave"></i><br>Cash
+                            </button>
+                            <button onclick="POSPage.selectPaymentMethod('transfer')" 
+                                class="payment-method px-4 py-2 border rounded-lg hover:bg-purple-50" data-method="transfer">
+                                <i class="fas fa-exchange-alt"></i><br>Transfer
+                            </button>
+                            <button onclick="POSPage.selectPaymentMethod('pos')" 
+                                class="payment-method px-4 py-2 border rounded-lg hover:bg-purple-50" data-method="pos">
+                                <i class="fas fa-credit-card"></i><br>POS
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Complete Sale Button -->
+                    <button onclick="POSPage.completeSale()" 
+                        class="w-full py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg font-semibold hover:from-purple-700 hover:to-purple-800 transition smooth-shadow">
+                        <i class="fas fa-check-circle mr-2"></i>Complete Sale
+                    </button>
+                    
+                    <button onclick="POSPage.clearCart()" 
+                        class="w-full mt-2 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition">
+                        <i class="fas fa-trash mr-2"></i>Clear Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+</div>
+

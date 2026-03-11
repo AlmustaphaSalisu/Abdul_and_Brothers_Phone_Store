@@ -1,0 +1,131 @@
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white smooth-shadow sticky top-0 z-50">
+        <div class="w-full px-4 py-3 md:py-4">
+            <div class="flex justify-between items-center max-w-7xl mx-auto">
+                <div class="flex items-center space-x-3 md:space-x-4 flex-1 min-w-0">
+                    <button data-nav="/dashboard" class="text-white hover:text-white/80 p-2 -ml-2">
+                        <i class="fas fa-arrow-left text-lg md:text-xl"></i>
+                    </button>
+                    <h1 class="text-lg md:text-xl font-bold truncate">Invoice Management</h1>
+                </div>
+                <button onclick="InvoicesPage.showAddModal()" class="px-3 py-2 md:px-4 md:py-2 bg-white/20 rounded-lg hover:bg-white/30 transition text-sm md:text-base flex-shrink-0">
+                    <i class="fas fa-plus md:mr-2"></i>
+                    <span class="hidden sm:inline">Create Invoice</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="bg-white smooth-shadow sticky top-[73px] md:top-[81px] z-40 border-b border-gray-100">
+        <div class="w-full px-2 md:px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex overflow-x-auto space-x-1 py-2 scrollbar-hide">
+                    <a data-nav="/dashboard" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                        <i class="fas fa-home mr-1 md:mr-2"></i><span class="hidden sm:inline">Dashboard</span>
+                    </a>
+                    <a data-nav="/pos" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                        <i class="fas fa-cash-register mr-1 md:mr-2"></i><span class="hidden sm:inline">POS</span>
+                    </a>
+                    <a data-nav="/products" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                        <i class="fas fa-box mr-1 md:mr-2"></i><span class="hidden sm:inline">Products</span>
+                    </a>
+                    <a data-nav="/invoices" class="px-3 md:px-4 py-2 rounded-lg bg-purple-100 text-purple-700 font-medium whitespace-nowrap text-sm md:text-base transition">
+                        <i class="fas fa-file-invoice mr-1 md:mr-2"></i><span class="hidden sm:inline">Invoices</span>
+                    </a>
+                    <a data-nav="/customers" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                        <i class="fas fa-users mr-1 md:mr-2"></i><span class="hidden sm:inline">Customers</span>
+                    </a>
+                    <a data-nav="/reports" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                        <i class="fas fa-chart-bar mr-1 md:mr-2"></i><span class="hidden sm:inline">Reports</span>
+                    </a>
+                    <a data-nav="/settings" class="px-3 md:px-4 py-2 rounded-lg hover:bg-gray-100 text-gray-700 whitespace-nowrap text-sm md:text-base transition">
+                        <i class="fas fa-cog mr-1 md:mr-2"></i><span class="hidden sm:inline">Settings</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="w-full px-3 md:px-4 py-4 md:py-6">
+        <div class="max-w-7xl mx-auto">
+        <!-- Filter -->
+        <div class="bg-white rounded-xl p-4 mb-6 smooth-shadow">
+            <div class="flex flex-col md:flex-row gap-4">
+                <select id="statusFilter" class="px-4 py-2 border rounded-lg">
+                    <option value="">All Status</option>
+                    <option value="paid">Paid</option>
+                    <option value="unpaid">Unpaid</option>
+                </select>
+                <input type="text" id="invoiceSearch" placeholder="Search invoices..." 
+                    class="flex-1 px-4 py-2 border rounded-lg">
+            </div>
+        </div>
+        
+        <!-- Invoices List -->
+        <div id="invoicesList" class="space-y-4">
+            <!-- Invoices will be loaded here -->
+        </div>
+        </div>
+    </main>
+    
+    <!-- Create Invoice Modal -->
+    <div id="invoiceModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto slide-up">
+            <div class="sticky top-0 bg-white border-b p-4 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Create Invoice</h2>
+                <button onclick="InvoicesPage.closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="invoiceForm" class="p-6 space-y-6">
+                <!-- Customer Selection -->
+                <div>
+                    <label class="block text-sm font-medium mb-2">Customer *</label>
+                    <select id="invoiceCustomer" required class="w-full px-4 py-2 border rounded-lg">
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                
+                <!-- Products -->
+                <div>
+                    <label class="block text-sm font-medium mb-2">Add Products</label>
+                    <div class="flex gap-2 mb-4">
+                        <select id="invoiceProduct" class="flex-1 px-4 py-2 border rounded-lg">
+                            <option value="">Select Product</option>
+                        </select>
+                        <input type="number" id="invoiceQuantity" min="1" value="1" 
+                            class="w-24 px-4 py-2 border rounded-lg">
+                        <button type="button" onclick="InvoicesPage.addProductToInvoice()" 
+                            class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">
+                            Add
+                        </button>
+                    </div>
+                    
+                    <div id="invoiceItems" class="space-y-2">
+                        <!-- Items will be added here -->
+                    </div>
+                </div>
+                
+                <!-- Totals -->
+                <div class="border-t pt-4">
+                    <div class="flex justify-between text-xl font-bold">
+                        <span>Total:</span>
+                        <span id="invoiceTotal">₦0.00</span>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end space-x-4 pt-4">
+                    <button type="button" onclick="InvoicesPage.closeModal()" 
+                        class="px-6 py-2 border rounded-lg hover:bg-gray-50">Cancel</button>
+                    <button type="submit" 
+                        class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">Create Invoice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

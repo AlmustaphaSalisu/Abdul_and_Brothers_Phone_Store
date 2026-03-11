@@ -1,0 +1,44 @@
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white p-4 smooth-shadow">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button onclick="ReceiptPage.goBack()" class="text-white hover:text-white/80">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold">Receipt</h1>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <div class="max-w-2xl mx-auto">
+            <!-- Receipt -->
+            <div id="receiptContent" class="bg-white rounded-xl p-8 smooth-shadow">
+                <!-- Receipt content will be loaded here -->
+            </div>
+            
+            <!-- Actions -->
+            <div class="mt-6 flex flex-wrap gap-4 justify-center">
+                <button onclick="ReceiptPage.printReceipt()" 
+                    class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition smooth-shadow">
+                    <i class="fas fa-print mr-2"></i>Print
+                </button>
+                <button onclick="ReceiptPage.downloadPDF()" 
+                    class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition smooth-shadow">
+                    <i class="fas fa-download mr-2"></i>Download PDF
+                </button>
+                <button onclick="ReceiptPage.shareWhatsApp()" 
+                    class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition smooth-shadow">
+                    <i class="fab fa-whatsapp mr-2"></i>Share via WhatsApp
+                </button>
+                <button data-nav="/pos" 
+                    class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition smooth-shadow">
+                    <i class="fas fa-cash-register mr-2"></i>New Sale
+                </button>
+            </div>
+        </div>
+    </main>
+</div>
+
